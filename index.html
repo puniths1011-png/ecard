@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173a32">
+  <meta name="description" content="Contact Anand Ram, Founder and CEO of ARN Capital.">
+  <title>Anand Ram | ARN Capital</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --pine: #173a32;
+      --pine-dark: #102923;
+      --copper: #bd7958;
+      --ink: #25332e;
+      --muted: #737c75;
+      --line: #e8e5dd;
+      --paper: #fffefa;
+      --canvas: #f2efe8;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Trebuchet MS", Arial, sans-serif;
+      font-family: var(--sans);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      margin: 0;
+      padding: 38px 18px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 92% 10%, rgb(189 121 88 / 12%), transparent 30%),
+        var(--canvas);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .business-card {
+      display: grid;
+      width: min(100%, 980px);
+      grid-template-columns: minmax(230px, .72fr) minmax(0, 1.55fr);
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid rgb(23 58 50 / 8%);
+      border-radius: 12px;
+      box-shadow: 0 25px 65px rgb(31 43 37 / 13%), 0 2px 8px rgb(31 43 37 / 5%);
+    }
+
+    .identity {
+      position: relative;
+      display: flex;
+      min-height: 100%;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 38px 30px 32px;
+      color: #fffefa;
+      background:
+        radial-gradient(ellipse at 0 100%, rgb(189 121 88 / 20%), transparent 42%),
+        linear-gradient(155deg, var(--pine), var(--pine-dark));
+    }
+
+    .identity::before {
+      position: absolute;
+      right: -112px;
+      bottom: 20%;
+      width: 250px;
+      height: 250px;
+      border: 1px solid rgb(255 254 250 / 12%);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .brand {
+      position: relative;
+      width: fit-content;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgb(189 121 88 / 75%);
+    }
+
+    .brand-mark {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -1.7px;
+    }
+
+    .brand-name {
+      margin: 4px 0 0 2px;
+      color: #ddc69b;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    .identity-copy {
+      position: relative;
+      margin: 72px 0 52px;
+    }
+
+    .eyebrow {
+      margin: 0 0 13px;
+      color: #d7bd93;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 260px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(36px, 5vw, 48px);
+      font-weight: 400;
+      letter-spacing: -1.3px;
+      line-height: 1.05;
+    }
+
+    .role {
+      margin: 12px 0 0;
+      color: rgb(255 254 250 / 75%);
+      font-size: 13px;
+      letter-spacing: .3px;
+    }
+
+    .identity-note {
+      position: relative;
+      max-width: 220px;
+      margin: 0;
+      color: rgb(255 254 250 / 62%);
+      font-family: var(--serif);
+      font-size: 14px;
+      font-style: italic;
+      line-height: 1.7;
+    }
+
+    .details {
+      min-width: 0;
+      padding: 32px 38px 20px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .action {
+      display: flex;
+      min-height: 57px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 7px 4px;
+      color: var(--pine);
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      background: #f6f5f0;
+      border: 1px solid #eeece5;
+      border-radius: 7px;
+      transition: background-color .18s ease, transform .18s ease;
+    }
+
+    .action:hover {
+      transform: translateY(-2px);
+      background: #edeee7;
+    }
+
+    .action:focus-visible,
+    .contact-link:focus-visible,
+    .office-phone:focus-visible {
+      outline: 3px solid var(--copper);
+      outline-offset: 3px;
+    }
+
+    .action-icon {
+      display: grid;
+      width: 22px;
+      height: 22px;
+      place-items: center;
+      color: var(--copper);
+    }
+
+    .action-icon svg {
+      display: block;
+      width: 21px;
+      height: 21px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.7;
+    }
+
+    .action-icon.whatsapp {
+      color: #20a661;
+    }
+
+    .action-icon.whatsapp svg {
+      fill: currentColor;
+      stroke: none;
+    }
+
+    .action-icon.whatsapp svg path:last-child {
+      fill: #fff;
+    }
+
+    .section {
+      padding: 21px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 13px;
+      color: var(--pine);
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .section-title::after {
+      height: 1px;
+      flex: 1;
+      background: var(--line);
+      content: "";
+    }
+
+    .contact-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 16px;
+    }
+
+    .contact-link {
+      min-width: 0;
+      color: #46524a;
+      font-size: 12px;
+      line-height: 1.5;
+      text-decoration-color: transparent;
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+      transition: color .16s ease, text-decoration-color .16s ease;
+    }
+
+    .contact-link:hover,
+    .office-phone:hover {
+      color: var(--copper);
+      text-decoration-color: currentColor;
+    }
+
+    .contact-label {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .offices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .office {
+      min-width: 0;
+      padding: 12px;
+      background: #f8f7f2;
+      border-left: 2px solid var(--copper);
+    }
+
+    .office-name {
+      margin: 0 0 6px;
+      color: var(--pine);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .5px;
+    }
+
+    .office-address {
+      margin: 0;
+      color: #59645d;
+      font-size: 11px;
+      line-height: 1.65;
+    }
+
+    .office-phone {
+      display: inline-block;
+      margin-top: 7px;
+      color: var(--pine);
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration-color: transparent;
+      text-underline-offset: 3px;
+    }
+
+    .service-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .service-list li {
+      padding: 7px 9px;
+      color: #455149;
+      font-size: 10px;
+      line-height: 1.2;
+      background: #f6f5f0;
+      border: 1px solid #eeece5;
+      border-radius: 3px;
+    }
+
+    .payment {
+      padding: 21px 0 18px;
+    }
+
+    .payment-card {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr);
+      align-items: center;
+      gap: 17px;
+      padding: 14px;
+      background: #f8f7f2;
+      border: 1px solid #eeece5;
+      border-radius: 8px;
+    }
+
+    .qr-frame {
+      display: block;
+      width: 132px;
+      aspect-ratio: 1;
+      margin: 0;
+      padding: 5px;
+      background: white;
+      border: 1px solid #e8e5dd;
+      border-radius: 5px;
+    }
+
+    .qr-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+
+    .payment-kicker {
+      margin: 0 0 6px;
+      color: var(--copper);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .payment-name {
+      margin: 0 0 5px;
+      color: var(--pine);
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .upi-id {
+      margin: 0;
+      color: #606b62;
+      font-size: 10px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .upi-id code {
+      font-family: inherit;
+    }
+
+    .payment-note {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 9px;
+      line-height: 1.5;
+    }
+
+    .footer {
+      padding-top: 12px;
+      color: #848a81;
+      font-size: 9px;
+      line-height: 1.6;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 20px 12px;
+      }
+
+      .business-card {
+        max-width: 480px;
+        grid-template-columns: 1fr;
+      }
+
+      .identity {
+        min-height: 300px;
+        padding: 28px 26px 26px;
+      }
+
+      .identity-copy {
+        margin: 42px 0 34px;
+      }
+
+      .identity-note {
+        max-width: 290px;
+      }
+
+      .details {
+        padding: 22px 22px 17px;
+      }
+
+      .actions {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 6px;
+        padding-bottom: 19px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .details {
+        padding-inline: 16px;
+      }
+
+      .actions {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .payment-card {
+        grid-template-columns: 104px minmax(0, 1fr);
+        gap: 12px;
+        padding: 10px;
+      }
+
+      .qr-frame {
+        width: 104px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="business-card" aria-label="Anand Ram digital business card">
+    <header class="identity">
+      <div class="brand" aria-label="ARN Capital">
+        <div class="brand-mark">AR→N</div>
+        <p class="brand-name">ARN CAPITAL</p>
+      </div>
+      <div class="identity-copy">
+        <p class="eyebrow">Real estate · Finance · Investment</p>
+        <h1>Anand Ram</h1>
+        <p class="role">Founder &amp; CEO</p>
+      </div>
+      <p class="identity-note">Building meaningful connections and lasting value.</p>
+    </header>
+
+    <div class="details">
+      <nav class="actions" aria-label="Contact Anand Ram">
+        <a class="action" href="https://wa.me/919845610894" target="_blank" rel="noopener noreferrer">
+          <span class="action-icon whatsapp" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2.25a9.68 9.68 0 0 0-8.3 14.67l-1.1 4.02 4.12-1.08A9.75 9.75 0 1 0 12 2.25Z"/><path fill="#fff" d="M9.07 7.3c-.2-.45-.4-.46-.6-.47h-.52c-.18 0-.48.07-.73.35s-.95.93-.95 2.27 1 2.64 1.14 2.82c.14.19 1.94 3.1 4.8 4.22 2.38.93 2.87.74 3.39.69.51-.05 1.65-.67 1.88-1.32.24-.65.24-1.2.17-1.32-.07-.12-.26-.19-.55-.33-.29-.14-1.66-.82-1.92-.91-.26-.1-.45-.14-.64.14-.19.29-.73.91-.9 1.1-.17.2-.33.22-.62.08-.29-.14-1.22-.45-2.33-1.43-.86-.76-1.44-1.7-1.61-1.99-.17-.29-.02-.44.13-.58.13-.13.29-.33.43-.5.15-.17.19-.29.29-.48.1-.2.05-.36-.02-.5-.07-.14-.64-1.55-.88-2.12Z"/></svg>
+          </span>
+          WhatsApp
+        </a>
+        <a class="action" href="tel:+919845610894">
+          <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.1 3.5h2.7l1.35 3.8-1.75 1.7a14.6 14.6 0 0 0 5.6 5.6l1.7-1.75 3.8 1.35v2.7a2 2 0 0 1-2.15 2c-7.7-.58-13.82-6.7-14.4-14.4a2 2 0 0 1 2-2Z"/></svg></span>
+          Call
+        </a>
+        <a class="action" href="sms:+919845610894">
+          <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v12H9l-5 3v-15Z"/><path d="M8 10h8M8 13.5h5"/></svg></span>
+          Message
+        </a>
+        <a class="action" href="mailto:anand@arninvest.in">
+          <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/></svg></span>
+          Email
+        </a>
+        <a class="action" href="https://www.arninvest.in" target="_blank" rel="noopener noreferrer">
+          <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+          Website
+        </a>
+      </nav>
+
+      <section class="section" aria-labelledby="contact-title">
+        <h2 class="section-title" id="contact-title">Contact</h2>
+        <div class="contact-list">
+          <a class="contact-link" href="tel:+919845610894"><span class="contact-label">India</span>+91 98456 10894</a>
+          <a class="contact-link" href="mailto:anand@arninvest.in"><span class="contact-label">Email</span>anand@arninvest.in</a>
+          <a class="contact-link" href="https://www.arninvest.in" target="_blank" rel="noopener noreferrer"><span class="contact-label">Website</span>www.arninvest.in</a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="offices-title">
+        <h2 class="section-title" id="offices-title">Visit us</h2>
+        <div class="offices-grid">
+          <article class="office">
+            <h3 class="office-name">India office</h3>
+            <p class="office-address">P2, 4th Floor, Gold Signature, Mosque Road, Frazer Town, Bangalore - 560005</p>
+          </article>
+          <article class="office">
+            <h3 class="office-name">Dubai office</h3>
+            <p class="office-address">207, 2-03 Building, England Cluster, International City, Phase 1, Dubai - 8735</p>
+            <a class="office-phone" href="tel:+971504817855">+971 50 481 7855</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="services-title">
+        <h2 class="section-title" id="services-title">Expertise</h2>
+        <ul class="service-list">
+          <li>Real Estate HNWI Sales (Primary Sales)</li>
+          <li>Real Estate Finance</li>
+          <li>Debt Syndication</li>
+          <li>VC Funding</li>
+          <li>Wealth Management</li>
+          <li>Project Funding</li>
+          <li>Private Equity</li>
+        </ul>
+      </section>
+
+      <section class="payment" aria-labelledby="payment-title">
+        <h2 class="section-title" id="payment-title">Pay via UPI</h2>
+        <div class="payment-card">
+          <figure class="qr-frame">
+            <img src="upi-qr.png" alt="UPI payment QR code from the supplied image">
+          </figure>
+          <div>
+            <p class="payment-kicker">Scan to pay</p>
+            <p class="payment-name">ARN Capital</p>
+            <p class="upi-id">UPI ID: <code>psrinj1982@okhdfcbank</code></p>
+            <p class="payment-note">Open your UPI app and scan this code.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        RERA Registration: PRM/KA/1251/309/AG/260917/D07878
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
