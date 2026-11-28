@@ -106,7 +106,19 @@
 
     .identity-copy {
       position: relative;
-      margin: 72px 0 52px;
+      margin: 48px 0;
+    }
+
+    .portrait {
+      display: block;
+      width: 160px;
+      height: 160px;
+      margin: 0 auto 24px;
+      object-fit: cover;
+      object-position: center 28%;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      box-shadow: 0 4px 14px rgb(0 0 0 / 18%);
     }
 
     .eyebrow {
@@ -185,7 +197,8 @@
 
     .action:focus-visible,
     .contact-link:focus-visible,
-    .office-phone:focus-visible {
+    .office-phone:focus-visible,
+    .profile-link:focus-visible {
       outline: 3px solid var(--copper);
       outline-offset: 3px;
     }
@@ -335,6 +348,78 @@
       border-radius: 3px;
     }
 
+    .profile-link {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 13px;
+      padding: 13px;
+      color: var(--pine);
+      text-decoration: none;
+      background: #f8f7f2;
+      border: 1px solid #eeece5;
+      border-radius: 7px;
+      transition: border-color .18s ease, background-color .18s ease;
+    }
+
+    .profile-link:hover {
+      background: #f2f0e9;
+      border-color: #d9d4c8;
+    }
+
+    .profile-icon {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      place-items: center;
+      color: var(--copper);
+      background: #fffefa;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    .profile-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.6;
+    }
+
+    .profile-copy {
+      min-width: 0;
+    }
+
+    .profile-link-title {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .profile-link-note {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .profile-arrow {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      margin-left: auto;
+      color: var(--muted);
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.7;
+    }
+
     .payment {
       padding: 21px 0 18px;
     }
@@ -429,7 +514,13 @@
       }
 
       .identity-copy {
-        margin: 42px 0 34px;
+        margin: 30px 0;
+      }
+
+      .portrait {
+        width: 132px;
+        height: 132px;
+        margin-bottom: 20px;
       }
 
       .identity-note {
@@ -485,6 +576,7 @@
         <p class="brand-name">ARN CAPITAL</p>
       </div>
       <div class="identity-copy">
+        <img class="portrait" src="img.jpeg" alt="Portrait of Anand Ram">
         <p class="eyebrow">Real estate · Finance · Investment</p>
         <h1>Anand Ram</h1>
         <p class="role">Founder &amp; CEO</p>
@@ -553,6 +645,20 @@
           <li>Project Funding</li>
           <li>Private Equity</li>
         </ul>
+      </section>
+
+      <section class="section" aria-labelledby="profile-title">
+        <h2 class="section-title" id="profile-title">Company profile</h2>
+        <a class="profile-link" href="ARN%20Company%20Profile.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open ARN Capital company profile (PDF)">
+          <span class="profile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg>
+          </span>
+          <span class="profile-copy">
+            <span class="profile-link-title">ARN Capital company profile</span>
+            <span class="profile-link-note">View the company overview · PDF</span>
+          </span>
+          <svg class="profile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
       </section>
 
       <section class="payment" aria-labelledby="payment-title">
